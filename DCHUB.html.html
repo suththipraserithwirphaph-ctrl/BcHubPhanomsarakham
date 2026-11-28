@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DC Hub – Digital Business Tech Edition</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--card:#ffffffe6;--tx:#0e1d3b;--mu:#4f6080;--b1:#2f8bff;--b2:#1546b8;--ln:#d9e6f8;--sh:0 8px 26px #1546b81c;--dot:47,139,255;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root[data-theme="off"]{--bg:#0a1325;--card:#111e3be6;--tx:#e8f0ff;--mu:#9fb2d6;--ln:#22365e;--sh:0 8px 26px #0007;--b1:#5aa6ff;--b2:#9cc2ff;--dot:90,166,255;color-scheme:dark}}
+:root[data-theme="off"]{--bg:#0a1325;--card:#111e3be6;--tx:#e8f0ff;--mu:#9fb2d6;--ln:#22365e;--sh:0 8px 26px #0007;--b1:#5aa6ff;--b2:#9cc2ff;--dot:90,166,255;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(86px + env(safe-area-inset-top,0px))}
+body{font-family:"Prompt","Noto Sans Thai",system-ui,sans-serif;color:var(--tx);line-height:1.7;background:var(--bg);min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card);backdrop-filter:blur(12px)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.glow{position:fixed;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#2f8bff30,transparent 65%);pointer-events:none;z-index:1}
+header,main,footer{position:relative;z-index:2}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;background:var(--card);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx)}
+.logo svg{transition:transform .4s}.logo:hover svg{transform:rotate(-8deg) scale(1.1)}
+.logo b{font-size:18px;line-height:1.15;display:block}.logo small{display:block;font-weight:400;font-size:10.5px;color:var(--mu)}
+nav{display:flex;gap:2px}
+nav a{position:relative;isolation:isolate;text-decoration:none;color:var(--tx);font-size:13px;line-height:1.25;text-align:center;padding:6px 10px;border-radius:99px;transition:color .25s}
+nav a small{display:block;font-size:10px;color:var(--mu);transition:color .25s}
+nav a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:99px;background:linear-gradient(90deg,var(--b1),var(--b2));opacity:0;transform:scale(.55);transition:.3s cubic-bezier(.3,1.6,.5,1)}
+nav a:hover::before,nav a.on::before{opacity:1;transform:none}
+nav a:hover,nav a.on,nav a:hover small,nav a.on small{color:#fff}
+#mb{display:none;background:none;border:1px solid var(--ln);color:var(--tx);border-radius:10px;font-size:20px;width:42px;height:38px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:22px 20px 40px}
+.pg{display:none}.pg.on{display:block;animation:up .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(-30px)}}
+section{padding:26px 0}
+h1{font-size:clamp(28px,5vw,50px);line-height:1.25;font-weight:700}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--b1),var(--b2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(22px,3.4vw,32px);margin-bottom:4px}h2 small{font-size:14px;font-weight:400;color:var(--mu);margin-left:8px}
+.lead{color:var(--mu);max-width:62ch;margin:8px 0 20px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:20px 0 10px}
+.hero svg{width:100%;max-width:420px;justify-self:center;animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.s1{fill:var(--b1)}.s2{fill:var(--b2)}.s3{fill:var(--card);stroke:var(--b1);stroke-width:3}.s4{fill:none;stroke:var(--b1);stroke-width:2.5;stroke-linecap:round}
+.sub{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.sub a,.f{font:inherit;font-size:13px;text-decoration:none;color:var(--b2);border:1px solid var(--ln);background:var(--card);padding:4px 14px;border-radius:99px;cursor:pointer;transition:.2s}
+.sub a:hover,.f:hover,.f.on{background:var(--b1);color:#fff;border-color:var(--b1)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.c{position:relative;display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px;box-shadow:var(--sh);overflow:hidden;transition:opacity .6s,translate .6s,transform .12s ease-out,border-color .2s}
+.c::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),#2f8bff2e,transparent 70%)}
+.c:hover{border-color:var(--b1)}.c:hover::after{opacity:1}
+.c i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font-size:22px;margin-bottom:8px;background:linear-gradient(135deg,#2f8bff26,#1546b826)}
+.c h3{font-size:16px;line-height:1.4}.c p{font-size:14px;color:var(--mu)}
+.c.ph{border-style:dashed}
+.rv{opacity:0;translate:0 18px}.rv.in{opacity:1;translate:0 0}
+.btn{position:relative;overflow:hidden;display:inline-block;font:inherit;font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--b1),var(--b2));border:0;border-radius:99px;padding:10px 24px;margin:4px 8px 4px 0;box-shadow:0 6px 18px #1546b83a;transition:transform .15s ease-out,box-shadow .2s}
+.btn:hover{box-shadow:0 10px 26px #1546b857}
+.btn.o{background:var(--card);color:var(--b2);border:1.5px solid var(--b1);box-shadow:none}
+.rp{position:absolute;border-radius:50%;background:#fff6;width:10px;height:10px;translate:-50% -50%;animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(22);opacity:0}}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.path b{width:100%;font-size:14px;color:var(--mu);font-weight:500}
+.path span{background:var(--card);border:1px solid var(--b1);border-radius:99px;padding:4px 16px;font-size:14px;transition:.2s}
+.path span:hover{background:var(--b1);color:#fff;transform:translateY(-3px)}
+.path u{text-decoration:none;color:var(--b1)}
+.note{font-size:13px;color:var(--mu);margin-top:12px}
+details{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 18px;margin-bottom:10px;transition:border-color .2s}
+details:hover,details[open]{border-color:var(--b1)}
+summary{cursor:pointer;font-weight:500}details p{color:var(--mu);margin-top:6px;font-size:14px;animation:up .3s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.info p{margin:6px 0;font-size:15px}.info a{color:var(--b2)}
+form{display:grid;gap:10px}
+input,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;transition:.2s}
+input:focus,textarea:focus{outline:none;border-color:var(--b1);box-shadow:0 0 0 3px #2f8bff33}
+textarea{min-height:110px;resize:vertical}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--b1);outline-offset:2px}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:20px;border-top:1px solid var(--ln)}
+@media(max-width:1120px){#mb{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--card);backdrop-filter:blur(12px);padding:10px;border-bottom:1px solid var(--ln)}nav.open{display:flex}nav a{text-align:left}}
+@media(max-width:800px){.hero,.two{grid-template-columns:1fr}}
+@media(hover:none){.glow{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}}
+.top{position:relative;z-index:12;display:flex;justify-content:flex-end;gap:18px;padding:6px 20px;font-size:12px}.top a{color:var(--mu);text-decoration:none;transition:.2s}.top a:hover{color:var(--b1)}
+header{border-bottom:0}main{max-width:1240px}
+h1,h2{display:inline-block;transform-origin:left center;cursor:default;transition:transform .4s cubic-bezier(.3,1.5,.5,1),filter .3s}
+h1:hover,h2:hover{transform:scale(1.07);filter:drop-shadow(0 0 12px #2f8bff66)}
+h2{font-size:clamp(26px,4vw,40px);font-weight:600;line-height:1.3}
+nav a{transition:color .25s,transform .25s cubic-bezier(.3,1.6,.5,1)}nav a:hover{transform:scale(1.08)}
+.hero{background:radial-gradient(circle at 85% 0,#ffffff22,transparent 45%),linear-gradient(120deg,#0b1f4d,#1546b8 65%,#2f8bff);border-radius:28px;padding:34px 36px;color:#fff;margin-top:6px}
+.hero h1{color:#fff}.hero h1 em{background:linear-gradient(90deg,#a9ceff,#fff);-webkit-background-clip:text;background-clip:text}
+.hero .lead{color:#dbe8ff}.hero .btn{background:#fff;color:#0b1f4d;box-shadow:none}.hero .btn.o{background:transparent;color:#fff;border-color:#fff}
+.grid{background:#f4f7fb;padding:18px;border-radius:24px}
+.c{background:#fff;border:0;box-shadow:none;border-radius:20px;padding:22px}
+.c h3{font-size:18px;font-weight:500;transform-origin:left;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.c:hover h3{transform:scale(1.07)}
+.c:hover{box-shadow:0 0 0 1.5px var(--b1),0 0 28px #2f8bff55}
+[data-g=who]{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;background:none;padding:6px 0}[data-g=who] .c{flex:1 1 230px;max-width:290px;text-align:center;border:1px solid var(--ln)}[data-g=who] .c i{margin:0 auto 8px;width:56px;height:56px;font-size:28px}
+#flt{justify-content:center;gap:24px;margin-bottom:6px}#flt .f{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--tx);padding:4px 2px;font-size:15px}#flt .f:hover,#flt .f.on{background:none;color:var(--tx);border-color:var(--tx)}
+.bn{position:relative;overflow:hidden;height:150px;margin:12px 0 18px;border-radius:24px;background:radial-gradient(circle at 92% 8%,#ffffff2e,transparent 40%),radial-gradient(circle at 4% 100%,#ffffff22,transparent 40%),linear-gradient(135deg,var(--a),var(--b));transition:opacity .6s,translate .6s,transform .12s ease-out,box-shadow .25s}
+@media(min-width:700px){.bn{height:190px}}
+.bn svg{height:100%;width:auto;max-width:100%;display:block;margin:0 auto;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.bn:hover svg{transform:scale(1.08)}
+.bn:hover{box-shadow:0 0 0 1.5px var(--b1),0 0 36px #2f8bff77}
+.bn::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(230px circle at var(--x,50%) var(--y,50%),#ffffff59,transparent 70%)}.bn:hover::after{opacity:1}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="glow" id="gl"></div>
+<div class="top"><a href="#contact">ติดต่อเรา</a><a href="https://www.facebook.com/phanomsarakham" target="_blank" rel="noopener">Facebook ↗</a></div>
+<header>
+<a class="logo" href="#home" aria-label="DC Hub">
+<svg width="40" height="40" viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8bff"/><stop offset="1" stop-color="#1546b8"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M20 4l10 4-10 4-10-4z" fill="#fff"/><text x="20" y="31" font-size="17" font-weight="700" text-anchor="middle" fill="#fff" font-family="Prompt,sans-serif">DC</text><path d="M4 35h6m20 0h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="35" r="1.6" fill="#fff"/><circle cx="36" cy="35" r="1.6" fill="#fff"/></svg>
+<b>DC Hub<small>Digital Business Tech Edition</small></b></a>
+<button id="mb" aria-label="เมนู Menu">☰</button>
+<nav id="nv"></nav>
+</header>
+<main>
+<div class="sub" id="sub"></div>
+
+<div class="pg" id="p-home"><section id="home">
+<div class="hero"><div>
+<h1>ไม่แน่ใจว่าจะเรียนต่อที่ไหน? <em>มาหาคำตอบด้วยกัน</em></h1>
+<p class="lead">Not sure where to study next? DC Hub อธิบายสาขาคอมพิวเตอร์ธุรกิจและธุรกิจดิจิทัล พร้อมแนะนำที่เรียนต่อสำหรับน้องๆ ม.3 ปวส.1 และมหาวิทยาลัย</p>
+<a class="btn" href="#about">เริ่มสำรวจสาขา · Explore</a><a class="btn o" href="#places">ดูที่เรียนต่อ · Schools</a></div>
+<svg viewBox="0 0 360 290" aria-hidden="true"><rect class="s3" x="60" y="50" width="240" height="155" rx="12"/><rect class="s1" x="86" y="150" width="28" height="35" rx="4"/><rect class="s2" x="126" y="125" width="28" height="60" rx="4"/><rect class="s1" x="166" y="100" width="28" height="85" rx="4"/><path class="s4" d="M90 120l50-30 40 12 80-40"/><path class="s2" d="M30 215h300l-24 28H54z"/><path class="s4" d="M20 70h28v30M330 120h-26v40"/><circle class="s1" cx="20" cy="70" r="6"/><circle class="s1" cx="330" cy="120" r="6"/><path class="s1" d="M255 10l55 20-55 20-55-20z"/><path class="s2" d="M225 42v18c18 10 48 10 60 0V42l-30 11z"/></svg></div>
+<h2 style="margin-top:14px">น้องอยู่ตรงไหน? <small>Where are you now?</small></h2>
+<div class="grid" data-g="who"></div></section></div>
+
+<div class="pg" id="p-major">
+<section id="about"><h2>รู้จักสาขา <small>About the Major</small></h2>
+<p class="lead">คอมพิวเตอร์ธุรกิจและธุรกิจดิจิทัล คือสาขาที่เรียนใช้เทคโนโลยีกับงานธุรกิจจริง ตั้งแต่เอกสาร ข้อมูล เว็บไซต์ ไปจนถึงการขายออนไลน์</p>
+<div class="grid" data-g="about"></div></section>
+
+<section id="related"><h2>สาขาที่เกี่ยวข้อง <small>Related Fields</small></h2><div class="grid" data-g="related"></div></section></div>
+
+<div class="pg" id="p-course">
+<section id="courses"><h2>หลักสูตรการเรียน <small>Curriculum</small></h2>
+<p class="lead">เรียนต่อเนื่องได้ตั้งแต่ ปวช. ปวส. ไปจนถึง ป.ตรี เลือกจบแล้วทำงาน หรือเรียนต่อให้สูงขึ้นได้</p><div class="grid" data-g="levels"></div></section>
+<section id="subjects"><h2>วิชาที่น่าสนใจ <small>What You’ll Learn</small></h2>
+<p class="lead">ตัวอย่างวิชาจากหลักสูตรธุรกิจดิจิทัลและสารสนเทศของมหาวิทยาลัยต่างๆ รายวิชาจริงต่างกันตามสถานศึกษา</p><div class="grid" data-g="subjects"></div></section>
+<section id="styles"><h2>เรียนแบบไหนได้บ้าง <small>Ways to Learn</small></h2><div class="grid" data-g="styles"></div></section></div>
+
+<div class="pg" id="p-career">
+<section id="careers"><h2>อาชีพในอนาคต <small>Future Careers</small></h2><div class="grid" data-g="jobs"></div></section>
+<section id="ladder"><h2>ทำอะไรได้ตามระดับการศึกษา <small>Career by Level</small></h2><p class="lead">ตัวอย่างโดยทั่วไป ตำแหน่งจริงขึ้นกับองค์กรและสถานที่ฝึก</p><div class="grid" data-g="ladder"></div></section>
+</div>
+
+<div class="pg" id="p-places">
+<section id="places"><h2>โรงเรียน วิทยาลัยและมหาวิทยาลัย <small>Where to Study</small></h2>
+<div class="sub" id="flt"><button class="f on" data-k="all">ทั้งหมด All</button><button class="f" data-k="m3">จบ ม.3</button><button class="f" data-k="pws">ปวส.1</button><button class="f" data-k="uni">มหาวิทยาลัย</button></div>
+<div class="grid" data-g="places" style="margin-top:12px"></div>
+<p class="note">ข้อมูลรวบรวมจากเว็บไซต์ของสถาบันและสื่อต่างๆ ณ พ.ย. 2569 สาขาที่เปิดสอนและเงื่อนไขเปลี่ยนได้ทุกปี โปรดตรวจสอบกับสถานศึกษาโดยตรง</p></section>
+<section id="paths"><h2>เส้นทางการศึกษาต่อ <small>Study Pathways</small></h2>
+<div class="path"><b>สายอาชีพ Vocational</b><span>ม.3</span><u>→</u><span>ปวช. 3 ปี</span><u>→</u><span>ปวส. 2 ปี</span><u>→</u><span>ป.ตรี</span></div>
+<div class="path"><b>สายสามัญ Academic</b><span>ม.3</span><u>→</u><span>ม.4–6</span><u>→</u><span>ป.ตรี 4 ปี</span></div>
+<p class="note">จบ ปวส. ต่อ ป.ตรี ได้ทั้งสายวิชาการและสายเทคโนโลยีหรือสายปฏิบัติการ (ทล.บ.) บางแห่งมีโครงการเทียบโอนหน่วยกิต</p></section>
+<section id="choose"><h2>เลือกที่เรียนอย่างไร <small>How to Choose</small></h2><div class="grid" data-g="choose"></div></section></div>
+
+<div class="pg" id="p-apply">
+<section id="guide"><h2>แนะแนวการสมัคร <small>How to Apply</small></h2><div class="grid" data-g="steps"></div></section>
+<section id="costs"><h2>ค่าใช้จ่าย <small>Costs</small></h2><div class="grid" data-g="costs"></div>
+<p class="note">ตัวเลขจริงต่างกันตามสถานศึกษา ดูประกาศล่าสุดของที่นั่นก่อนสมัคร</p></section>
+<section id="faq"><h2>คำถามที่พบบ่อย <small>FAQ</small></h2>
+<details><summary>ต้องเก่งเขียนโค้ดก่อนไหม?</summary><p>ไม่ต้อง หลักสูตรเริ่มจากพื้นฐานและค่อยๆ ต่อยอด ขอแค่สนใจคอมพิวเตอร์และอยากลองทำงานจริง</p></details>
+<details><summary>ปวช. ต่างจากเรียน ม.4 อย่างไร?</summary><p>ปวช. เน้นปฏิบัติและสร้างทักษะอาชีพ ส่วน ม.4–6 เน้นวิชาการเพื่อเตรียมสอบเข้ามหาวิทยาลัย ทั้งสองสายต่อ ป.ตรี ได้</p></details>
+<details><summary>จบ ปวส. แล้วต่อ ป.ตรี ได้ไหม?</summary><p>ได้ หลายมหาวิทยาลัยเปิดรับ และบางแห่งเทียบโอนหน่วยกิตให้ ควรสอบถามเงื่อนไขของแต่ละที่</p></details>
+<details><summary>มีทุนการศึกษาไหม?</summary><p>มี เช่น กยศ. และทุนของสถานศึกษา ติดต่อฝ่ายแนะแนวหรือฝ่ายทุนของที่นั่นเพื่อดูสิทธิ์</p></details>
+<details><summary>เรียนสาขานี้ทำงานอะไรได้บ้าง?</summary><p>การตลาดดิจิทัล ธุรกิจออนไลน์ พัฒนาธุรกิจ การเงิน บัญชี และงานบุคคล ดูรายละเอียดในหน้าอาชีพ</p></details>
+<details><summary>เรียนสายอาชีวะแล้วเสียโอกาสไหม?</summary><p>ไม่เสีย จบ ปวช. แล้วทำงานหรือต่อ ปวส. ได้ และต่อ ป.ตรี ได้ในภายหลัง</p></details>
+<details><summary>ควรเริ่มสมัครตอนไหน?</summary><p>ติดตามประกาศตั้งแต่ครึ่งปีหลังก่อนเข้าเรียน โดยเฉพาะรอบโควตาและ Portfolio ของมหาวิทยาลัย และสอบถามวิทยาลัยโดยตรง</p></details></section></div>
+
+<div class="pg" id="p-contact"><section id="contact"><h2>ติดต่อเรา <small>Contact</small></h2>
+<p class="lead">วิทยาลัยเทคนิคพนมสารคาม ยินดีตอบทุกคำถามเรื่องการเรียนต่อ</p>
+<div class="two"><div class="c info">
+<p>📍 Phanom Sarakham, Thailand, 24120</p><p>📞 <a href="tel:038554052">038 554 052</a></p>
+<p>✉️ <a href="mailto:chachoengsao06@vec.mail.go.th">chachoengsao06@vec.mail.go.th</a></p>
+<p>🕗 เปิดทำการ 08:00–17:00 น.</p>
+<a class="btn" href="https://www.facebook.com/phanomsarakham" target="_blank" rel="noopener">Facebook</a><a class="btn o" href="tel:038554052">โทร 038 554 052</a></div>
+<form id="cf"><input name="n" placeholder="ชื่อ Name" required><input name="e" placeholder="อีเมลหรือเบอร์โทร Email / Phone" required><textarea name="m" placeholder="ข้อความ Message" required></textarea><button class="btn" type="submit">ส่งข้อความ · Send</button><p class="note" style="margin:0">กดส่งแล้วระบบจะเปิดแอปอีเมลของคุณพร้อมข้อความที่กรอกไว้</p></form></div></section></div>
+</main>
+<footer>© DC Hub – Digital Business Tech Edition · ข้อมูลเพื่อประกอบการตัดสินใจ ไม่ใช่ประกาศรับสมัครอย่างเป็นทางการ</footer>
+
+<script>
+const N=[['home','หน้าหลัก','Home'],['about','รู้จักสาขา','About'],['courses','หลักสูตรการเรียน','Courses'],['careers','อาชีพในอนาคต','Careers'],['places','แนะนำสถานที่ศึกษาต่อ','Schools'],['guide','แนะแนวการสมัคร','Apply'],['contact','ติดต่อเรา','Contact']];
+const PG={home:['home'],major:['about','related'],course:['courses','subjects','styles'],career:['careers','ladder'],places:['places','paths','choose'],apply:['guide','costs','faq'],contact:['contact']};
+const LB={about:'รู้จักสาขา',courses:'หลักสูตร',subjects:'วิชาที่น่าสนใจ',ladder:'ตามระดับการศึกษา',choose:'เลือกที่เรียนอย่างไร',styles:'รูปแบบการเรียน',related:'สาขาที่เกี่ยวข้อง',careers:'อาชีพ',works:'ผลงานนักศึกษา',places:'สถานศึกษา',paths:'เส้นทางการศึกษาต่อ',guide:'ข้อมูลการสมัคร',costs:'ค่าใช้จ่าย',faq:'FAQ'};
+const PAR={ladder:'careers',choose:'places',subjects:'courses',styles:'courses',related:'about',paths:'places',costs:'guide',faq:'guide'};
+const D={
+who:[['🎒','จบ ม.3','ต่อ ม.4 สายวิทย์-คอม หรือ ปวช. สาขาคอมพิวเตอร์ธุรกิจ','#places'],['🛠️','ปวส.1','จบ ปวช. หรือ ม.6 แล้วต่อ ปวส. เพื่อทักษะที่ใช้ทำงานได้เร็ว','#places'],['🎓','มหาวิทยาลัย','ต่อ ป.ตรี สาย IT ธุรกิจดิจิทัล หรือ AI','#places']],
+about:[['🧩','คอมพิวเตอร์ + ธุรกิจ','เรียนทั้งการใช้เทคโนโลยีและความเข้าใจการทำธุรกิจ'],['🛒','ทำงานได้หลายสาย','ร้านออนไลน์ การตลาด ข้อมูล ระบบสำนักงาน'],['🚀','เริ่มจากศูนย์ได้','ไม่ต้องเก่งโค้ดมาก่อน ค่อยๆ ต่อยอดไปทีละขั้น']],
+levels:[['📘','ปวช. · 3 ปี','พื้นฐานคอมพิวเตอร์ เอกสารธุรกิจ บัญชีเบื้องต้น เน้นปฏิบัติ'],['💼','ปวส. · 2 ปี','ฐานข้อมูล เว็บไซต์ การตลาดออนไลน์ โปรแกรมสำนักงานขั้นสูง'],['🎓','ป.ตรี · 4 ปี','ระบบสารสนเทศ ธุรกิจดิจิทัล วิเคราะห์ข้อมูล บริหารโครงการ']],
+related:[['🖥️','IT','เทคโนโลยีสารสนเทศ ดูแลระบบและเครือข่าย'],['🔌','Computer','วิศวกรรมคอมพิวเตอร์ ฮาร์ดแวร์และระบบฝังตัว'],['🔬','Computer Science','วิทยาการคอมพิวเตอร์ อัลกอริทึมและทฤษฎี'],['🌐','Digital Technology','เทคโนโลยีดิจิทัลเพื่อธุรกิจและบริการ'],['⌨️','Software','พัฒนาซอฟต์แวร์ เว็บและแอป'],['🤖','AI','ปัญญาประดิษฐ์ และการวิเคราะห์ข้อมูล']],
+jobs:[['🧑‍💻','นักพัฒนาเว็บ · Web Developer','สร้างเว็บไซต์และระบบให้ธุรกิจ'],['📣','นักการตลาดดิจิทัล · Digital Marketer','วางแผนโฆษณาและคอนเทนต์ออนไลน์'],['📊','นักวิเคราะห์ข้อมูล · Data Analyst','อ่านข้อมูลเพื่อช่วยตัดสินใจ'],['🛡️','ผู้ดูแลระบบ · IT Support','ดูแลคอมพิวเตอร์และเครือข่าย'],['🛍️','เจ้าของร้านออนไลน์ · E-commerce','เปิดร้านและขายของผ่านออนไลน์'],['🗂️','เจ้าหน้าที่สำนักงานดิจิทัล','จัดการเอกสารและข้อมูลองค์กร']],
+works:[['🖼️','เว็บไซต์ร้านค้า','ตัวอย่างหัวข้อ · เร็วๆ นี้ Coming soon'],['🗃️','ระบบจัดการข้อมูล','ตัวอย่างหัวข้อ · เร็วๆ นี้ Coming soon'],['🎬','สื่อการตลาดดิจิทัล','ตัวอย่างหัวข้อ · เร็วๆ นี้ Coming soon']],
+places:[['🏫','วิทยาลัยเทคนิคพนมสารคาม','ปวช. · ปวส. เรียนปฏิบัติจริง สอบถามสาขาที่เปิดรับได้ที่วิทยาลัย','m3 pws'],['📚','โรงเรียนมัธยมสายวิทย์-คอมฯ','ต่อ ม.4–6 เน้นวิชาการก่อนเข้ามหาวิทยาลัย','m3'],['🏛️','มหาวิทยาลัยราชภัฏ','หลายแห่งมีสาขาคอมพิวเตอร์ธุรกิจหรือธุรกิจดิจิทัล','uni'],['🔧','มหาวิทยาลัยเทคโนโลยีราชมงคล','สายเทคโนโลยี บางสาขารับต่อเนื่องจาก ปวส.','pws uni'],['🌊','มหาวิทยาลัยบูรพา','คณะวิทยาการสารสนเทศ ใกล้ภาคตะวันออก','uni'],['📡','สจล. (KMITL)','คณะเทคโนโลยีสารสนเทศ ด้าน IT และดิจิทัล','uni']],
+steps:[['🔎','1. เลือกสาขาและที่เรียน','เทียบหลักสูตร ค่าใช้จ่าย และการเดินทาง'],['📅','2. เช็กคุณสมบัติและวันรับสมัคร','ดูประกาศล่าสุดของสถานศึกษา'],['📄','3. เตรียมเอกสาร','บัตรประชาชน ทะเบียนบ้าน ใบแสดงผลการเรียน รูปถ่าย'],['✅','4. สมัครและมอบตัว','ทำตามขั้นตอนและกำหนดวันที่ประกาศ']],
+costs:[['📝','ค่าเทอมและค่าบำรุง','ต่างกันตามสถานศึกษาและระดับ'],['💻','อุปกรณ์การเรียน','โน้ตบุ๊ก หนังสือ ชุดนักเรียน/นักศึกษา'],['🏠','ที่พักและเดินทาง','หอพักหรือค่าเดินทาง ถ้าเรียนไกลบ้าน'],['🤝','ทุนการศึกษา','กยศ. และทุนของสถานศึกษา']]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+Object.assign(D,{
+about:[['🧩','สาขานี้คืออะไร','ใช้คอมพิวเตอร์และเทคโนโลยีดิจิทัลบริหารงานธุรกิจ ชื่อสาขาต่างกันตามระดับ เช่น เทคโนโลยีธุรกิจดิจิทัล (ปวส.) และธุรกิจดิจิทัล (ป.ตรี)'],['🛒','เรียนแล้วใช้ทำอะไร','เปิดร้านออนไลน์ ทำการตลาดดิจิทัล วิเคราะห์ข้อมูลธุรกิจ ออกแบบเว็บสำหรับงานธุรกิจ'],['🧠','เหมาะกับใคร','คนชอบคอมพิวเตอร์ ชอบคิดวิเคราะห์ และอยากทำธุรกิจหรือทำงานสำนักงานยุคดิจิทัล ไม่จำเป็นต้องเก่งเขียนโค้ด'],['🧰','ทักษะที่ได้','โปรแกรมสำนักงาน ฐานข้อมูล การนำเสนอข้อมูล อินโฟกราฟิก และการทำงานเป็นทีม']],
+levels:[['📘','ปวช. · 3 ปี','เทียบเท่า ม.4–6 อายุราว 15–18 ปี จบแล้วสมัครงานได้ทันทีหรือต่อ ปวส.'],['💼','ปวส. · 2 ปี','ต่อจาก ปวช. หรือ ม.6 สาขาเทคโนโลยีธุรกิจดิจิทัล จบแล้วทำงานหรือต่อ ป.ตรี'],['🎓','ป.ตรี · 4 ปี','ตัวอย่างหลักสูตรธุรกิจดิจิทัลของ ม.นเรศวร มีวิชากลยุทธ์และการเปลี่ยนผ่านธุรกิจ ออกแบบเว็บสำหรับงานธุรกิจ วิเคราะห์ข้อมูล และอินโฟกราฟิกดิจิทัล'],['🛤️','สายอาชีวะต่อ ป.ตรี','จบ ปวส. ต่อปริญญาตรีสายเทคโนโลยีหรือสายปฏิบัติการ (ทล.บ.) ได้']],
+steps:[['🔎','1. เลือกสาขาและที่เรียน','เทียบหลักสูตร ค่าใช้จ่าย และการเดินทาง'],['📅','2. เช็กรอบรับสมัคร','ป.ตรีใช้ระบบ TCAS รอบแรก (Portfolio/โควตา) เปิดช่วงปลายปีก่อนเข้าเรียน เช่น มจพ. รับรอบที่ 1 ปีการศึกษา 2570 ช่วง ก.ย.–พ.ย. 2569'],['🏅','3. ดูโควตาเรียนดี','หลายมหาวิทยาลัยมีโควตาสำหรับผู้จบ ปวช. หรือ ม.6 ที่ผลการเรียนดี'],['📄','4. เตรียมเอกสาร','บัตรประชาชน ทะเบียนบ้าน ใบแสดงผลการเรียน รูปถ่าย ตามประกาศของแต่ละที่'],['✅','5. สมัคร ชำระค่าสมัคร และมอบตัว','ทำตามขั้นตอนและกำหนดวันของสถานศึกษานั้น']],
+costs:[['🆓','เรียนฟรี 15 ปี','นโยบายรัฐช่วยค่าเรียนบางรายการ รวมถึงระดับ ปวช. ถามวิทยาลัยว่ารายการไหนยังเก็บ'],['🏛️','มหาวิทยาลัยรัฐ','ราชมงคลภาคปกติ เริ่มต้นราว 5,000–15,000 บาทต่อเทอม ตามข้อมูลที่เคยรวบรวมไว้ อาจไม่ตรงปัจจุบัน'],['💻','อุปกรณ์และของใช้','โน้ตบุ๊ก หนังสือ ชุดนักเรียน/นักศึกษา'],['🏠','ที่พักและเดินทาง','ถ้าเรียนไกลบ้านต้องรวมค่าหอพักและค่าเดินทาง'],['🤝','ทุนการศึกษา','กยศ. ทุนของสถานศึกษา และทุนนวัตกรรมสายอาชีพชั้นสูงของ กสศ. (ทุน 2 ปี/5 ปี ตามเกณฑ์)']]});
+D.levels.push(['📐','อนุปริญญา · 2 ปี','สถาบันวิทยาลัยชุมชนเปิดอนุปริญญาเทคโนโลยีดิจิทัลธุรกิจ หน่วยกิตรวมไม่น้อยกว่า 91']);
+D.subjects=[['🧭','กลยุทธ์และการเปลี่ยนผ่านธุรกิจ','วางแผนพาธุรกิจเข้าสู่ยุคดิจิทัล เป็นวิชาในหลักสูตรธุรกิจดิจิทัลของ ม.นเรศวร'],['🌐','การออกแบบเว็บสำหรับงานธุรกิจ','ทำเว็บให้ร้านค้าหรือแบรนด์ใช้งานได้จริง'],['📊','วิเคราะห์ข้อมูลและวิทยาการข้อมูล','จัดการข้อมูล ใช้เครื่องมือวิเคราะห์ และนำเสนอข้อมูลให้เกิดมูลค่าทางธุรกิจ'],['🎨','อินโฟกราฟิกดิจิทัล','ออกแบบภาพสรุปข้อมูลให้คนอ่านเข้าใจง่าย'],['✉️','อังกฤษเพื่องานอาชีพ','เขียนอีเมล อ่านกราฟ และนำเสนอข้อมูลเป็นภาษาอังกฤษ ตามตัวอย่างหลักสูตรของ ม.สงขลานครินทร์'],['🀄','ภาษาที่สาม','บางหลักสูตรมีวิชาเลือกอย่างภาษาจีนในชีวิตประจำวัน']];
+D.styles=[['🏭','ระบบทวิภาคี','เรียนในสถานศึกษาควบคู่กับฝึกงานในสถานประกอบการ มีทั้งระดับ ปวช. ปวส. และ ป.ตรี'],['💼','เรียนไปทำงานไป','บางมหาวิทยาลัย เช่น ธุรกิจบัณฑิตย์ ร่วมกับสถานประกอบการให้นักศึกษาทำงานระหว่างเรียน'],['🏢','สหกิจศึกษา','บางหลักสูตร ป.ตรี ธุรกิจดิจิทัลมีวิชาสหกิจศึกษา 6 หน่วยกิต ได้ปฏิบัติงานจริงในองค์กร'],['🎯','เรียนแบบลงมือทำ','หลายหลักสูตรเน้น Active Learning และวัดผลจากสิ่งที่ผู้เรียนทำได้จริง']];
+D.about.push(['📈','ธุรกิจย้ายมาอยู่ออนไลน์','กรมพัฒนาธุรกิจการค้ารายงาน (ส.ค. 2569) ว่าการจดทะเบียนตั้งธุรกิจใหม่ผ่านช่องทางดิจิทัลสูงถึงร้อยละ 95.48 ธุรกิจยุคนี้ทำงานผ่านระบบดิจิทัลเป็นหลัก'],['🏷️','ชื่อสาขาที่อาจเจอ','คอมพิวเตอร์ธุรกิจ · เทคโนโลยีธุรกิจดิจิทัล · ธุรกิจดิจิทัล · ระบบสารสนเทศเพื่อธุรกิจดิจิทัล ชื่อต่างกันแต่เนื้อหาใกล้เคียง ควรดูรายวิชาประกอบ'],['⚖️','ต่างจาก IT และ CS อย่างไร','สาขานี้เน้นใช้เทคโนโลยีกับงานธุรกิจ ส่วน IT เน้นดูแลระบบ และ CS เรียนทฤษฎีคอมพิวเตอร์ลึกกว่า'],['🧪','ลองเช็กตัวเอง','ชอบจัดระเบียบข้อมูล ชอบทำสื่อหรือเว็บ หรือชอบคิดว่าจะขายอะไรให้ใคร ถ้าตรงข้อใดข้อหนึ่ง สาขานี้น่าลอง']);
+D.jobs.push(['🏪','เจ้าของธุรกิจเอง · Entrepreneur','ใช้ทักษะดิจิทัลจัดการร้าน การเงิน และการตลาดของตัวเอง'],['🎨','นักออกแบบสื่อดิจิทัล','ทำอินโฟกราฟิกและคอนเทนต์ให้แบรนด์'],['🏛️','งานภาครัฐและเอกชน','ตำแหน่งด้านคอมพิวเตอร์ประยุกต์ได้ทั้งสองภาคส่วน']);
+D.ladder=[['📘','จบ ปวช.','เริ่มงานสนับสนุน เช่น ธุรการ คีย์ข้อมูล ช่วยงานขายและบริการลูกค้า หรือเรียนต่อ ปวส.'],['💼','จบ ปวส.','งานเฉพาะทางมากขึ้น เช่น ดูแลข้อมูล ออกแบบสื่อ ดูแลร้านออนไลน์'],['🎓','จบ ป.ตรี','ตำแหน่งวิเคราะห์ วางแผน พัฒนาธุรกิจ และการตลาดดิจิทัล'],['🛠️','ทักษะที่ควรฝึกไว้','โปรแกรมสำนักงาน การจัดการข้อมูล การทำคอนเทนต์ ภาษาอังกฤษ และการสื่อสาร']];
+D.places.push(['🌴','ม.ราชภัฏรำไพพรรณี','บธ.บ. สาขาคอมพิวเตอร์ธุรกิจ คณะวิทยาการจัดการ ในภาคตะวันออก','uni'],['🏫','ม.กรุงเทพธนบุรี','สาขาคอมพิวเตอร์ธุรกิจดิจิทัล คณะบริหารธุรกิจ','uni'],['🏝️','ม.สงขลานครินทร์ วิทยาเขตภูเก็ต','วท.บ. ธุรกิจดิจิทัล หลักสูตรนานาชาติ วิทยาลัยการคอมพิวเตอร์','uni']);
+D.choose=[['📍','ระยะทางและการเดินทาง','คิดค่าเดินทางหรือค่าหอพักไว้ด้วย'],['📚','ดูรายวิชาจริง','ชื่อสาขาคล้ายกันแต่รายวิชาต่างกัน เปิดดูแผนการเรียนก่อนสมัคร'],['🏢','เครือข่ายสถานประกอบการ','ถามว่ามีทวิภาคี สหกิจ หรือฝึกงานที่ไหนบ้าง'],['💰','ทุนและค่าใช้จ่าย','เทียบค่าเทอม ทุน และ กยศ. ของแต่ละที่'],['🔁','เส้นทางต่อยอด','ดูว่าจบแล้วต่อ ปวส. หรือ ป.ตรี ได้ และเทียบโอนหน่วยกิตไหม']];
+D.related.push(['🧭','เลือกอย่างไร','ชอบธุรกิจและการตลาด → ธุรกิจดิจิทัล · ชอบสร้างระบบ → Software/CS · ชอบข้อมูล → AI']);
+D.jobs.push(['🧭','นักพัฒนาธุรกิจ · Business Development','วางแผนขยายธุรกิจในองค์กร'],['💰','การเงิน บัญชี และ HR','ใช้ทักษะดิจิทัลกับงานธุรกิจสายสนับสนุน']);
+D.places.push(['🏘️','สถาบันวิทยาลัยชุมชน','อนุปริญญาบริหารธุรกิจ สาขาเทคโนโลยีดิจิทัลธุรกิจ (หลักสูตรปรับปรุง 2565)','pws'],['🎓','มหาวิทยาลัยนเรศวร','บริหารธุรกิจ สาขาธุรกิจดิจิทัล','uni'],['🌴','ม.สงขลานครินทร์ วิทยาเขตตรัง','บธ.บ. การจัดการสารสนเทศและเทคโนโลยีดิจิทัล','uni'],['🏙️','มหาวิทยาลัยธุรกิจบัณฑิตย์','หลักสูตรนวัตกรรมธุรกิจดิจิทัล ร่วมกับสถานประกอบการ เรียนไปทำงานไป','uni'],['🏢','มหาวิทยาลัยเอเชียอาคเนย์','สาขาระบบสารสนเทศเพื่อธุรกิจดิจิทัล คณะบริหารธุรกิจ','uni']);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$$('[data-g]').forEach(g=>g.innerHTML=D[g.dataset.g].map(a=>{const t=a[3]&&a[3][0]==='#'?'a':'div';return `<${t} class="c tilt rv${g.dataset.g==='works'?' ph':''}"${t==='a'?` href="${a[3]}"`:''}${t==='div'&&a[3]?` data-l="${a[3]}"`:''}><i>${a[0]}</i><h3>${a[1]}</h3><p>${a[2]}</p></${t}>`}).join(''));
+const G={lap:'<rect x="8" y="10" width="44" height="30" rx="4" fill="#fff"/><path d="M3 44h54l-4 6H7z" fill="#fff"/><path d="M16 33l8-9 6 5 10-11" stroke="#2f8bff" stroke-width="3" fill="none" stroke-linecap="round"/>',cap:'<path d="M30 10l27 11-27 11L3 21z" fill="#fff"/><path d="M15 29v11c9 8 21 8 30 0V29l-15 6z" fill="#fff" opacity=".8"/>',book:'<rect x="6" y="38" width="48" height="10" rx="3" fill="#fff"/><rect x="10" y="26" width="40" height="10" rx="3" fill="#fff" opacity=".8"/><rect x="5" y="14" width="42" height="10" rx="3" fill="#fff" opacity=".6"/>',pin:'<path d="M30 4C19 4 12 12 12 21c0 13 18 34 18 34s18-21 18-34C48 12 41 4 30 4z" fill="#fff"/><circle cx="30" cy="21" r="7" fill="#2f8bff"/>',doc:'<rect x="12" y="4" width="36" height="52" rx="5" fill="#fff"/><path d="M20 19h20M20 28h20M20 37h12" stroke="#2f8bff" stroke-width="3.5" stroke-linecap="round"/>',coin:'<circle cx="30" cy="30" r="24" fill="#fff"/><circle cx="30" cy="30" r="18" fill="none" stroke="#2f8bff" stroke-width="3"/><text x="30" y="39" font-size="24" text-anchor="middle" fill="#2f8bff" font-weight="700">฿</text>',shop:'<path d="M5 24l6-14h38l6 14z" fill="#fff"/><rect x="9" y="26" width="42" height="26" fill="#fff" opacity=".85"/><rect x="24" y="36" width="12" height="16" fill="#2f8bff"/>',bulb:'<circle cx="30" cy="24" r="17" fill="#fff"/><rect x="22" y="42" width="16" height="12" rx="4" fill="#fff" opacity=".8"/><path d="M23 24l5 5 9-10" stroke="#2f8bff" stroke-width="3" fill="none"/>',chat:'<path d="M6 8h48v32H31L19 52V40H6z" fill="#fff"/><path d="M15 19h30M15 28h18" stroke="#2f8bff" stroke-width="3.5" stroke-linecap="round"/>',bldg:'<path d="M3 14L30 4l27 10z" fill="#fff" opacity=".85"/><rect x="9" y="16" width="42" height="38" fill="#fff"/><path d="M17 25h7M36 25h7M17 36h7M36 36h7" stroke="#2f8bff" stroke-width="5"/><rect x="26" y="42" width="9" height="12" fill="#2f8bff"/>',user:'<circle cx="30" cy="17" r="11" fill="#fff"/><path d="M8 56c0-15 9-21 22-21s22 6 22 21z" fill="#fff" opacity=".88"/>',code:'<rect x="4" y="8" width="52" height="42" rx="6" fill="#fff"/><path d="M22 20l-9 9 9 9M38 20l9 9-9 9" stroke="#2f8bff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',chart:'<rect x="7" y="32" width="11" height="20" rx="2" fill="#fff"/><rect x="24" y="20" width="11" height="32" rx="2" fill="#fff" opacity=".85"/><rect x="41" y="6" width="11" height="46" rx="2" fill="#fff" opacity=".7"/>',q:'<circle cx="30" cy="30" r="25" fill="#fff"/><text x="30" y="42" font-size="36" text-anchor="middle" fill="#2f8bff" font-weight="700">?</text>',phone:'<rect x="14" y="3" width="32" height="54" rx="7" fill="#fff"/><rect x="19" y="10" width="22" height="34" rx="3" fill="#2f8bff" opacity=".3"/><circle cx="30" cy="50" r="3" fill="#2f8bff"/>'};
+const SC={about:['bulb','lap','cap'],related:['chart','code','bulb'],courses:['doc','book','cap'],subjects:['chat','code','chart'],styles:['chat','bldg','user'],careers:['chart','user','shop'],ladder:['book','user','cap'],places:['cap','bldg','pin'],paths:['book','pin','cap'],choose:['doc','pin','bulb'],guide:['user','doc','cap'],costs:['doc','coin','cap'],faq:['chat','q','bulb'],contact:['pin','phone','chat']};
+const P=[[28,52,1.3],[103,18,1.9],[226,52,1.3]],CL=[['#2f8bff','#1546b8'],['#4aa3ff','#2456d6'],['#1e6fe0','#0e2a66'],['#3b9bff','#1b3f9e']];
+$$('main section[id]').forEach((s,i)=>{const k=SC[s.id];if(!k)return;const c=CL[i%4];(s.querySelector('.lead')||s.querySelector('h2')).insertAdjacentHTML('afterend',`<div class="bn tilt rv" style="--a:${c[0]};--b:${c[1]}"><svg viewBox="0 0 320 150" aria-hidden="true">${k.map((g,j)=>`<g transform="translate(${P[j][0]} ${P[j][1]}) scale(${P[j][2]})">${G[g]}</g>`).join('')}</svg></div>`)});
+$('#nv').innerHTML=N.map(n=>`<a href="#${n[0]}" data-n="${n[0]}">${n[1]}<small>${n[2]}</small></a>`).join('');
+$('#mb').onclick=()=>$('#nv').classList.toggle('open');
+$$('#flt .f').forEach(b=>b.onclick=()=>{$$('#flt .f').forEach(x=>x.classList.toggle('on',x===b));$$('[data-g=places] .c').forEach(c=>c.style.display=b.dataset.k==='all'||c.dataset.l.includes(b.dataset.k)?'':'none')});
+function go0(){
+const h=location.hash.slice(1),all=Object.values(PG).flat(),id=all.includes(h)?h:'home';
+const pg=Object.keys(PG).find(k=>PG[k].includes(id));
+$$('.pg').forEach(p=>p.classList.toggle('on',p.id==='p-'+pg));
+$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===(PAR[id]||id)));
+$('#nv').classList.remove('open');
+$('#sub').innerHTML=PG[pg].length>1?PG[pg].map(s=>`<a href="#${s}">${LB[s]}</a>`).join(''):'';
+PG[pg][0]===id?sc(0):sc(oy(document.getElementById(id))-$('header').getBoundingClientRect().bottom-4);
+}
+function sc(y,D){const s=scrollY,d=y-s;cancelAnimationFrame(sc.r);if(RM||Math.abs(d)<2){scrollTo({top:y,behavior:'instant'});return}D=D||Math.min(1500,600+Math.abs(d)*.5);const t0=performance.now();(function f(n){const p=Math.min((n-t0)/D,1),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scrollTo({top:s+d*e,behavior:'instant'});if(p<1)sc.r=requestAnimationFrame(f)})(t0)}
+const oy=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
+['wheel','touchstart'].forEach(v=>addEventListener(v,()=>cancelAnimationFrame(sc.r),{passive:true}));
+let tk=0;
+function go(){
+const h=location.hash.slice(1),all=Object.values(PG).flat(),id=all.includes(h)?h:'home',pg=Object.keys(PG).find(k=>PG[k].includes(id)),on=document.querySelector('.pg.on'),t=++tk;
+if(on&&on.id!=='p-'+pg&&scrollY>120&&!RM){sc(0,450);setTimeout(()=>{if(t===tk)go0()},480)}else go0()}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.getAttribute('href');if(h!==location.hash){try{history.pushState(null,'',h)}catch(x){location.hash=h;return}}go()});
+addEventListener('hashchange',go);go();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
+$$('.btn').forEach(b=>b.addEventListener('click',e=>{const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rp';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';b.append(s);setTimeout(()=>s.remove(),600)}));
+$('#cf').onsubmit=e=>{e.preventDefault();const f=e.target;location.href='mailto:chachoengsao06@vec.mail.go.th?subject='+encodeURIComponent('สอบถามจาก DC Hub: '+f.n.value)+'&body='+encodeURIComponent(f.m.value+'\n\nติดต่อกลับ: '+f.e.value)};
+if(!RM){
+$$('.tilt,.btn').forEach(el=>{const t=el.classList.contains('tilt');el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(t){el.style.transform=`perspective(700px) rotateY(${(x-.5)*9}deg) rotateX(${(.5-y)*9}deg) translateY(-4px)`;el.style.setProperty('--x',x*100+'%');el.style.setProperty('--y',y*100+'%')}else el.style.transform=`translate(${(x-.5)*8}px,${(y-.5)*6}px)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
+const gl=$('#gl');
+const cv=$('#bg'),cx=cv.getContext('2d');let W,H,P=[],M={x:-999,y:-999},col='47,139,255';
+const cc=()=>col=getComputedStyle(document.documentElement).getPropertyValue('--dot').trim();cc();matchMedia('(prefers-color-scheme:dark)').onchange=cc;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(80,W*H/15000|0)},()=>({x:Math.random()*W,y:Math.random()*H,vx:Math.random()*.5-.25,vy:Math.random()*.5-.25}))}
+rs();addEventListener('resize',rs);
+addEventListener('pointermove',e=>{M.x=e.clientX;M.y=e.clientY;gl.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
+(function dr(){cx.clearRect(0,0,W,H);
+for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=p.x-M.x,dy=p.y-M.y,d=Math.hypot(dx,dy);if(d<110&&d>0){p.x+=dx/d*1.5;p.y+=dy/d*1.5}
+cx.fillStyle=`rgba(${col},.55)`;cx.beginPath();cx.arc(p.x,p.y,2.2,0,7);cx.fill()}
+for(let i=0;i<P.length;i++){for(let j=i+1;j<=P.length;j++){const a=P[i],b=j===P.length?M:P[j],d=Math.hypot(a.x-b.x,a.y-b.y),m=j===P.length?170:120;if(d<m){cx.strokeStyle=`rgba(${col},${(1-d/m)*(j===P.length?.5:.3)})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}}
+requestAnimationFrame(dr)})();
+}
+</script>
+</body>
+</html>
